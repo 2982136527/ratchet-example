@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "tick_id": "T-2982136527_ratchet-example-20261210T2109Z",
+  "repo": "2982136527/ratchet-example",
+  "status": "complete",
+  "started_at": "2026-12-10T21:11:36.722Z",
+  "finished_at": "2026-12-10T21:11:43.301Z",
+  "window": {
+    "from": "2026-11-20T00:00:00.000Z",
+    "to": "2026-12-10T21:09:30.000Z",
+    "manual": true
+  },
+  "watermarks": {
+    "commits": {
+      "before": "0",
+      "after": "2453804e8acf89a3d654e6eb683e67b94a7c3b00"
+    },
+    "prs": {
+      "before": "0",
+      "after": "4"
+    },
+    "issues": {
+      "before": "1",
+      "after": "1"
+    },
+    "releases": {
+      "before": "477315173",
+      "after": "477315173"
+    },
+    "checks": {
+      "before": "48646642615",
+      "after": "48647055683"
+    }
+  },
+  "scanners": [
+    {
+      "id": "S1",
+      "version": "0.2.0"
+    },
+    {
+      "id": "S2",
+      "version": "0.2.0"
+    },
+    {
+      "id": "S3",
+      "version": "0.2.0"
+    },
+    {
+      "id": "S4",
+      "version": "0.2.0"
+    }
+  ],
+  "stats": {
+    "merged_prs": 3,
+    "classified_prs": 3,
+    "excluded_prs": 0,
+    "findings": 2,
+    "new_candidates": 2,
+    "updated_entries": 0,
+    "promotions_proposed": 0,
+    "api_calls": 13
+  },
+  "coverage": 1,
+  "classifications": [
+    {
+      "pr": 2,
+      "verdict": "reviewed",
+      "reason": null
+    },
+    {
+      "pr": 3,
+      "verdict": "reviewed",
+      "reason": null
+    },
+    {
+      "pr": 4,
+      "verdict": "reviewed",
+      "reason": null
+    }
+  ],
+  "findings": [
+    {
+      "signal": "S1",
+      "class_key": "revert-dd1ec630721eab7f4ad183b0dafbb91738975d96",
+      "entry_id": "L-release-0001",
+      "severity": "S1",
+      "proposal": "new_candidate",
+      "evidence": [
+        {
+          "type": "pr",
+          "repo": "2982136527/ratchet-example",
+          "number": 4,
+          "url": "https://github.com/2982136527/ratchet-example/pull/4",
+          "observed_at": "2026-12-10T21:00:09Z",
+          "note": "revert PR #4"
+        },
+        {
+          "type": "commit",
+          "repo": "2982136527/ratchet-example",
+          "sha": "37e23c8f2da1bc7b4c453999e8ee5c662df2cd09",
+          "observed_at": "2026-12-10T20:59:38Z",
+          "note": "revert commit"
+        },
+        {
+          "type": "commit",
+          "repo": "2982136527/ratchet-example",
+          "sha": "cd3f95e3103e4cc72eceb0208a942a9b420b372e",
+          "observed_at": "2026-12-10T20:59:30Z",
+          "note": "revert commit"
+        },
+        {
+          "type": "commit",
+          "repo": "2982136527/ratchet-example",
+          "sha": "dd1ec630721eab7f4ad183b0dafbb91738975d96",
+          "observed_at": "2026-12-10T21:00:09Z",
+          "note": "reverted commit"
+        },
+        {
+          "type": "release",
+          "repo": "2982136527/ratchet-example",
+          "tag": "v0.1.0",
+          "url": "https://github.com/2982136527/ratchet-example/releases/tag/v0.1.0",
+          "observed_at": "2026-12-10T20:58:32Z",
+          "note": "release contained the reverted commit"
+        }
+      ],
+      "proposed_promotion": null
+    },
+    {
+      "signal": "S2",
+      "class_key": "repeat-issue-1",
+      "entry_id": "L-process-0001",
+      "severity": "S2",
+      "proposal": "new_candidate",
+      "evidence": [
+        {
+          "type": "issue",
+          "repo": "2982136527/ratchet-example",
+          "number": 1,
+          "url": "https://github.com/2982136527/ratchet-example/issues/1",
+          "observed_at": "2026-12-10T20:58:34Z",
+          "note": "repeatedly fixed issue #1"
+        },
+        {
+          "type": "pr",
+          "repo": "2982136527/ratchet-example",
+          "number": 2,
+          "url": "https://github.com/2982136527/ratchet-example/pull/2",
+          "observed_at": "2026-12-10T20:58:32Z",
+          "note": "fix attempt #2"
+        },
+        {
+          "type": "pr",
+          "repo": "2982136527/ratchet-example",
+          "number": 3,
+          "url": "https://github.com/2982136527/ratchet-example/pull/3",
+          "observed_at": "2026-12-10T20:59:12Z",
+          "note": "fix attempt #3"
+        }
+      ],
+      "proposed_promotion": null
+    }
+  ],
+  "errors": [],
+  "cost": {
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "usd": 0,
+    "api_calls": 13
+  }
+}

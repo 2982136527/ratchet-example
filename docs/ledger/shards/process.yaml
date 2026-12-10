@@ -1,4 +1,30 @@
 schema_version: 1
 shard: process
-updated_at: "2026-12-11T00:00:00Z"
-entries: []
+updated_at: "2026-12-10T21:09:30.000Z"
+entries:
+  - id: L-process-0001
+    statement: "Issue #1 was closed by 2 different PRs within 1 days; each fix was reviewed and released separately."
+    why: 2 fixes in 1 days means reviewers re-approved the same failure class 2 times and users received 2 releases for one problem.
+    kind: seen
+    class_key: repeat-issue-1
+    severity: S2
+    evidence:
+      - {type: issue, repo: 2982136527/ratchet-example, number: 1, url: https://github.com/2982136527/ratchet-example/issues/1, observed_at: "2026-12-10T20:58:34Z", note: "repeatedly fixed issue #1; tick:T-2982136527_ratchet-example-20261210T2109Z"}
+      - {type: pr, repo: 2982136527/ratchet-example, number: 2, url: https://github.com/2982136527/ratchet-example/pull/2, observed_at: "2026-12-10T20:58:32Z", note: "fix attempt #2; tick:T-2982136527_ratchet-example-20261210T2109Z"}
+      - {type: pr, repo: 2982136527/ratchet-example, number: 3, url: https://github.com/2982136527/ratchet-example/pull/3, observed_at: "2026-12-10T20:59:12Z", note: "fix attempt #3; tick:T-2982136527_ratchet-example-20261210T2109Z"}
+    dates: ["2026-12-10"]
+    since: null
+    last_verified: null
+    last_evidence_at: "2026-12-10T20:59:12Z"
+    state: candidate
+    owner: role:process-owner
+    shard: process
+    cross_refs: []
+    created_by: "2982136527"
+    promoted: null
+    retired: null
+    supersedes: []
+    legacy: null
+    version: 1
+    created_at: "2026-12-10T21:09:30.000Z"
+    updated_at: "2026-12-10T21:09:30.000Z"
