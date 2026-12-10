@@ -1,6 +1,6 @@
 schema_version: 1
 shard: release
-updated_at: "2026-12-10T21:09:30.000Z"
+updated_at: "2026-12-10T21:12:24Z"
 entries:
   - id: L-release-0001
     statement: Revert of commit dd1ec630721e landed in 3 events; the original change passed review without exposing this failure.
@@ -30,3 +30,31 @@ entries:
     version: 1
     created_at: "2026-12-10T21:09:30.000Z"
     updated_at: "2026-12-10T21:09:30.000Z"
+
+  - id: L-release-0002
+    statement: v0.1.1 shipped 0.0h after v0.1.0 and touched the same files with a fix; the release check let the defect through.
+    why: "A fix release inside 24h costs a second build, tag, and user-visible update; the original release was not tested against this path."
+    kind: seen
+    class_key: hotfix-v0-1-0-v0-1-1
+    severity: S1
+    evidence:
+      - {type: release, repo: 2982136527/ratchet-example, tag: v0.1.0, url: https://github.com/2982136527/ratchet-example/releases/tag/v0.1.0, observed_at: "2026-12-10T20:58:32Z", note: previous release}
+      - {type: release, repo: 2982136527/ratchet-example, tag: v0.1.1, url: https://github.com/2982136527/ratchet-example/releases/tag/v0.1.1, observed_at: "2026-12-10T20:59:12Z", note: fix release inside 24h}
+      - {type: pr, repo: 2982136527/ratchet-example, number: 3, url: https://github.com/2982136527/ratchet-example/pull/3, observed_at: "2026-12-10T20:59:12Z", note: fix PR in the hotfix window}
+      - {type: issue, repo: 2982136527/ratchet-example, number: 1, url: https://github.com/2982136527/ratchet-example/issues/1, observed_at: "2026-12-10T20:58:34Z", note: bug label}
+    dates: ["2026-12-10"]
+    since: null
+    last_verified: null
+    last_evidence_at: "2026-12-10T20:59:12Z"
+    state: candidate
+    owner: role:release-owner
+    shard: release
+    cross_refs: []
+    created_by: "2982136527"
+    promoted: null
+    retired: null
+    supersedes: []
+    legacy: null
+    version: 1
+    created_at: "2026-12-10T21:10:00Z"
+    updated_at: "2026-12-10T21:12:24Z"
