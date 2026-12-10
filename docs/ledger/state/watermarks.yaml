@@ -1,6 +1,37 @@
 schema_version: 1
 repo: 2982136527/ratchet-example
-updated_at: "2026-12-11T00:00:00Z"
-last_tick_id: null
-reviewed_through: {}
+updated_at: "2026-12-10T21:01:52.620Z"
+last_tick_id: T-2982136527_ratchet-example-20261210T2101Z
+reviewed_through:
+  checks:
+    at: "2026-12-10T20:46:52.620Z"
+    id: "48646642615"
+    overlap_hours: 24
+    lag_minutes: 15
+    untrusted: false
+  commits:
+    at: "2026-12-10T20:56:52.620Z"
+    id: "0"
+    overlap_hours: 48
+    lag_minutes: 5
+    untrusted: false
+  issues:
+    at: "2026-12-10T20:51:52.620Z"
+    id: "1"
+    overlap_hours: 72
+    lag_minutes: 10
+    untrusted: false
+  prs:
+    at: "2026-12-10T20:56:52.620Z"
+    id: "0"
+    overlap_hours: 48
+    lag_minutes: 5
+    untrusted: false
+  releases:
+    at: "2026-12-10T20:51:52.620Z"
+    id: "477315173"
+    overlap_hours: 72
+    lag_minutes: 10
+    untrusted: false
+    tag: none
 history_rewritten: []

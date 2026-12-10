@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "tick_id": "T-2982136527_ratchet-example-20261210T2101Z",
+  "repo": "2982136527/ratchet-example",
+  "status": "complete",
+  "started_at": "2026-12-10T21:01:52.622Z",
+  "finished_at": "2026-12-10T21:01:56.877Z",
+  "window": {
+    "from": "2026-11-20T00:00:00.000Z",
+    "to": "2026-12-10T21:01:52.620Z",
+    "manual": true
+  },
+  "watermarks": {
+    "commits": {
+      "before": null,
+      "after": "0"
+    },
+    "prs": {
+      "before": null,
+      "after": "0"
+    },
+    "issues": {
+      "before": null,
+      "after": "1"
+    },
+    "releases": {
+      "before": null,
+      "after": "477315173"
+    },
+    "checks": {
+      "before": null,
+      "after": "48646642615"
+    }
+  },
+  "scanners": [
+    {
+      "id": "S1",
+      "version": "0.2.0"
+    },
+    {
+      "id": "S2",
+      "version": "0.2.0"
+    },
+    {
+      "id": "S3",
+      "version": "0.2.0"
+    },
+    {
+      "id": "S4",
+      "version": "0.2.0"
+    }
+  ],
+  "stats": {
+    "merged_prs": 0,
+    "classified_prs": 0,
+    "excluded_prs": 0,
+    "findings": 0,
+    "new_candidates": 0,
+    "updated_entries": 0,
+    "promotions_proposed": 0,
+    "api_calls": 8
+  },
+  "coverage": 1,
+  "classifications": [],
+  "findings": [],
+  "errors": [],
+  "cost": {
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "usd": 0,
+    "api_calls": 8
+  }
+}
