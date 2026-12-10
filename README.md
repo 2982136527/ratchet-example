@@ -77,7 +77,7 @@ We asked the release workflow to create `v0.2.0` on the initial commit, which ha
 $ ratchet gate verify --sha 12ed8865a104ef3562d5944f3d9527c65f23a9dd --tag v0.2.0
 release-green FAILED  2982136527/ratchet-example@12ed8865a104ef3562d5944f3d9527c65f23a9dd
   ci               MISSING  ci: no workflow run exists for this SHA
-  ancestor         ok  compare ahead (ahead 10, behind 0)
+  ancestor         ok
 not_green: 2982136527/ratchet-example@12ed8865a104ef3562d5944f3d9527c65f23a9dd
 
 [ratchet:gate.not_green] no release-green ci run for 12ed886
@@ -91,12 +91,13 @@ The same check on a tested commit passes:
 $ ratchet gate verify --sha ce7e63d7c02be32cf54713a23b54df2ca29d8658 --tag v0.3.0
 release-green ok  2982136527/ratchet-example@ce7e63d7c02be32cf54713a23b54df2ca29d8658
   ci               completed/success  push/main  https://github.com/.../runs/48646346378
-  ancestor         ok  compare ahead (ahead 2, behind 0)
+  ancestor         ok
   tag v0.3.0       absent
 exit 0
 ```
 
-The failed release attempt is a real workflow run:
+The live `ancestor` line also includes the current ahead count; it moves as `main` moves, so it is
+trimmed here. The failed release attempt is a real workflow run:
 [48647055683](https://github.com/2982136527/ratchet-example/actions/runs/48647055683). It was
 dispatched from the `gate-demo` branch on purpose, so the red run does not sit on `main`, and no tag
 was created.
