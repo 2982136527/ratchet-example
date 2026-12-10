@@ -61,13 +61,21 @@ the per-source lag window (5 minutes for PRs and commits, 10 for releases). The 
 second run, after the window closed. That behavior is deliberate; the tick will not classify a push
 that may still be in flight.
 
-**Known v0.1 bug found by building this demo.** The S4 scanner builds its class key from release
-tags without stripping dots (`hotfix-v0.1.0-v0.1.1`). The ledger schema only allows
-`^[a-z][a-z0-9-]{2,63}$`, so a tick that sees two releases inside 24 hours aborts with
-`schema.invalid` and writes *nothing* — not even the findings that were valid. The fix belongs in
-`src/tick/scan.ts` (replace dots in the tag slug). This demo does not patch the product: it added
-`L-release-0002` by hand with a valid class key (`hotfix-v0-1-0-v0-1-1`), the exact S4 statement,
-and the same evidence. S1 and S2 are exactly what the tick wrote.
+**Known v0.1.0 bug, fixed in v0.1.1.** Building this demo found it: the v0.1.0 S4 scanner built its
+class key from release tags without stripping dots (`hotfix-v0.1.0-v0.1.1`). The ledger schema only
+allows `^[a-z][a-z0-9-]{2,63}$`, so a tick that saw two releases inside 24 hours aborted with
+`schema.invalid` and wrote *nothing* — not even the findings that were valid. v0.1.1 fixes the
+scanner in `src/tick/scan.ts` (dots are stripped from the tag slug). Upgrade the binary with:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/2982136527/ratchet/main/scripts/install.sh | sh -s -- --version v0.1.1
+```
+
+Windows: `$env:RATCHET_VERSION = "v0.1.1"; irm https://raw.githubusercontent.com/2982136527/ratchet/main/scripts/install.ps1 | iex`.
+
+This demo does not patch the product: it added `L-release-0002` by hand with a valid class key
+(`hotfix-v0-1-0-v0-1-1`), the exact S4 statement, and the same evidence. S1 and S2 are exactly what
+the tick wrote. The hand-written entry stays as the historical record of what v0.1.0 did.
 
 ### The gate refused a release
 
