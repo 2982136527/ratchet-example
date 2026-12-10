@@ -1,0 +1,14 @@
+{
+  "name": "ratchet-example",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "A deliberately imperfect invoice library used to demonstrate Ratchet.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
